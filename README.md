@@ -10,9 +10,9 @@
 [![Claude Code](https://img.shields.io/badge/Claude%20Code-ready-8A2BE2)](docs/install-claude-code.md)
 [![DeepSeek Harness](https://img.shields.io/badge/DSH-ready-4D6BFE)](docs/install-dsh.md)
 
-**日结 · 日启 · 反思** — 一套经过长期实战打磨的个人日常三件套：归档、启动、复盘，闭环驱动个人与工作流进化。
+**日结 · 日启（按需） · 反思（v2.0 轻闭环）** — 一套经长期实战持续瘦身的个人 AI 协作工作流：进门直干、收工留停点、每周双向反思与防僵化体检，支持 Claude Code / Codex / Antigravity / DSH。
 
-A battle-tested personal daily workflow trio: **Close · Start · Reflect** — journal your work, boot your day, and continuously improve your system.
+A battle-tested, anti-bloat personal AI workflow (**v2.0**): **Jump straight in · Close with a checkpoint · Weekly human+AI reflection & rule hygiene** — portable across Claude Code, Codex, Antigravity, and DSH.
 
 [中文](#中文) · [English](#english)
 
@@ -26,23 +26,30 @@ A battle-tested personal daily workflow trio: **Close · Start · Reflect** — 
 
 这套工具把「三省」现代化成三个日常追问，由 AI 助手替你执行：
 
-| 追问 | 命令 | 频率 |
-|------|------|------|
-| **今天做什么？** | 日启 `daily-start` | 每天开工 |
-| **今天做了什么？** | 日结 `daily-close` | 每天收工 |
-| **系统哪里该改进？** | 反思 `daily-reflect` | 每周一次 |
+| 追问 | 命令 | v2.0 频率 |
+|------|------|-----------|
+| **今天做了什么 / 停在哪？** | 日结 / 收工 `daily-close` | 高频核心（节点或换对话前） |
+| **系统与 AI 协作哪里该改进？** | 反思 `daily-reflect` | 每周一次（短正文 + 全报告落盘） |
+| **多线撞车时先干哪件？** | 日启 `daily-start` | **按需可选**（极简 3 行排序） |
 
-三个命令形成**闭环**：日启从行动板出发 → 工作 → 日结归档并更新行动板 → 反思从 14 天日志里找出系统瓶颈 → 优化建议回到行动板。
+### v2.0 实战演进：为什么我们砍掉了强制日启
+
+维持一套个人系统久了，最大敌人不是功能不够，而是**仪式化和僵化**。经过数月高强度实战，v2.0 做了四项减法与升级：
+
+1. **事件驱动日常，日启降级为按需**：带着具体文件/数据进门时，强跑每日开机表单只会制造阻力；v2.0 改为「进门直干 → 收工留停点 → 周五复盘」，仅在多线撞车时触发 3 行日启排序，平时不再把“缺日启”记为缺口。
+2. **反思加入「AI 自身执行链自检」**：不只复盘人，也抽查 AI 自己的截断盲读、过期规则、重复调用和脚本缺陷；能当场修的直接修，不把 AI 流程缺陷转嫁为用户打卡。
+3. **短正文（600–1000 字）与完整报告分离**：全量证据与问题清单落盘归档，聊天窗口只呈现 2–3 分钟可读的精华结论，避免复盘写太长没人看。
+4. **外部学习改按需 + 新增「规则防僵化体检」**：冲刺期停用强制外部资讯扫描；新增 [docs/rule-hygiene.md](docs/rule-hygiene.md)，定期清理补旧模型短板的过时规则和名存实亡的台账/打卡仪式。
 
 ### 这是什么
 
-`daily-sanxing`（日三省）是一套**个人工作流自动化**方案，同一份内容同时支持 **Claude Code**（slash command）和 **DeepSeek Harness / DSH**（skill，自然语言触发）：
+`daily-sanxing`（日三省）是一套**跨平台个人 AI 工作流**方案，同一套约定同时适配 **Claude Code**（slash command）以及 **Codex / Antigravity / DeepSeek Harness (DSH)**（标准 `SKILL.md` 技能）：
 
 | 命令 | 触发词 | 作用 |
 |------|--------|------|
-| **日结** (`daily-close`) | 「日结」「归档今天」 | 把一天的工作归档到**领域自适应**的日志，并更新行动板 |
-| **日启** (`daily-start`) | 「日启」「开工」 | 30 秒开工简报：行动板优先 + 中断点 + 今日建议 |
-| **反思** (`daily-reflect`) | 「反思」「周反思」 | 14 天日志模式分析 + 每周外部学习，找出系统瓶颈 |
+| **日结 / 收工** (`daily-close`) | 「日结」「收工」「归档今天」 | 把阶段工作与停点归档到领域日志，并更新行动板 |
+| **反思** (`daily-reflect`) | 「反思」「周反思」「反思 体检」 | 双向协作复盘 + AI 工具链自检（短正文 + 完整报告落盘，外部学习按需） |
+| **日启** (`daily-start`) | 「日启」「今天先干啥」 | 按需 30 秒只读排序：行动板优先，默认极简 3 行 |
 
 ### 特性亮点
 
@@ -84,8 +91,9 @@ mkdir -p ~/.dsh/skills
 cp -r skill/daily-routine ~/.dsh/skills/
 ```
 
-详细安装与验证：见 [docs/install-claude-code.md](docs/install-claude-code.md) 和 [docs/install-dsh.md](docs/install-dsh.md)。
+详细安装与验证：见 [docs/install-claude-code.md](docs/install-claude-code.md) 和 [docs/install-dsh.md](docs/install-dsh.md)（Codex / Antigravity 用户直接将 `skill/daily-routine` 复制到对应 `skills/` 目录即可）。
 配置你的路径与领域：见 [docs/configuration.md](docs/configuration.md)。
+定期给规则和技能减负、清理旧模型补丁：见 [docs/rule-hygiene.md](docs/rule-hygiene.md)。
 
 ### 输出示例
 
@@ -175,7 +183,8 @@ daily-sanxing/
 ├── docs/
 │   ├── install-claude-code.md
 │   ├── install-dsh.md
-│   └── configuration.md
+│   ├── configuration.md
+│   └── rule-hygiene.md       # v2.0：规则与技能防僵化体检指南
 ├── examples/                 # 三个命令的真实输出示例
 └── .github/workflows/lint.yml # CI：frontmatter + 内部链接检查
 ```
@@ -218,15 +227,15 @@ done
 
 ### What is this
 
-`daily-sanxing` (日三省) is a personal workflow automation kit for **Claude Code** and **DeepSeek Harness** (DSH). The name comes from *The Analects* (Book 1, *Xue'er*), where **Zengzi** (Zeng Shen, a disciple of Confucius) says: "I daily examine myself on three points" (吾日三省吾身). Note the character 省 is pronounced **xǐng** (self-examination), hence the spelling *sanxing*.
+`daily-sanxing` (日三省) is a portable, anti-bloat personal AI workflow kit for **Claude Code**, **Codex**, **Antigravity**, and **DeepSeek Harness (DSH)**. The name comes from *The Analects* (Book 1, *Xue'er*), where **Zengzi** says: "I daily examine myself on three points" (吾日三省吾身). Note 省 is pronounced **xǐng** (self-examination), hence *sanxing*.
 
-Three commands form a closed loop:
+In **v2.0**, battle-testing stripped away ceremonial overhead in favor of a lean loop: **jump straight into work → close with a crisp checkpoint → weekly human+AI reflection** (with on-demand start briefs, optional external learning, short 600–1000-char chat digests backed by full archived reports, and a [Rule & Skill Hygiene Guide](docs/rule-hygiene.md) to prune stale model patches).
 
-| Command | Trigger | What it does |
+| Command | Trigger | Role in v2.0 |
 |---------|---------|--------------|
-| **daily-close** (日结) | "日结" / "archive today" | Archive today's work into domain-aware journals, update the action board |
-| **daily-start** (日启) | "日启" / "start work" | 30-second morning brief: action board first + breakpoints + today's suggestion |
-| **daily-reflect** (反思) | "反思" / "weekly reflect" | 14-day journal pattern analysis + weekly external learning to find system bottlenecks |
+| **daily-close** (日结/收工) | "日结" / "收工" / "archive today" | Core: archive work & breakpoints into domain-aware journals, update the action board |
+| **daily-reflect** (反思) | "反思" / "weekly reflect" | Core (weekly): human+AI collaboration review, AI toolchain self-audit, short digest + full report |
+| **daily-start** (日启) | "日启" / "what next" | Optional (on-demand): 3-line priority check when juggling multiple tracks |
 
 ### Highlights
 
@@ -254,7 +263,7 @@ mkdir -p ~/.dsh/skills
 cp -r skill/daily-routine ~/.dsh/skills/
 ```
 
-Docs: [install-claude-code](docs/install-claude-code.md) · [install-dsh](docs/install-dsh.md) · [configuration](docs/configuration.md)
+Docs: [install-claude-code](docs/install-claude-code.md) · [install-dsh](docs/install-dsh.md) · [configuration](docs/configuration.md) · [rule-hygiene](docs/rule-hygiene.md)
 Examples: [examples/](examples/)
 
 ### Contributing
